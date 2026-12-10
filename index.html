@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="booting" data-build="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quintheme: Daily Themed 5-Letter Word Puzzle</title>
+<meta name="description" content="A free daily word puzzle where you know the theme. Guess the 5-letter word in 6 tries (animals, food, space, music and more), then copy your result grid. No ads, no signup.">
+<link rel="canonical" href="https://fecklesspleb.github.io/quintheme/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quintheme">
+<meta property="og:title" content="Quintheme: Daily Themed 5-Letter Word Puzzle">
+<meta property="og:description" content="One themed 5-letter word a day, six tries. Today's theme is a hint. Copy your result grid and challenge a friend.">
+<meta property="og:url" content="https://fecklesspleb.github.io/quintheme/">
+<meta property="og:image" content="https://fecklesspleb.github.io/quintheme/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quintheme: five colored letter tiles and the tagline 'The daily word puzzle with a theme'.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quintheme: Daily Themed 5-Letter Word Puzzle">
+<meta name="twitter:description" content="One themed 5-letter word a day, six tries. Today's theme is a hint.">
+<meta name="twitter:image" content="https://fecklesspleb.github.io/quintheme/og.png"><meta name="theme-color" content="#141a26">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the puzzle</a>
+<div class="app">
+  <header class="top">
+    <h1 class="logo">Quin<span>theme</span></h1>
+    <div class="actions">
+      <button id="btn-mute" class="icon-btn" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M5 4l15 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <button id="btn-help" class="icon-btn" type="button" aria-label="How to play">?</button>
+      <button id="btn-stats" class="icon-btn" type="button" aria-label="Statistics"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="13" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="8" width="4" height="13" rx="1" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1" fill="currentColor"/></svg></button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <p class="theme" id="theme" aria-live="off">Theme: <strong id="theme-name">&hellip;</strong> <span class="num" id="puzzle-num"></span></p>
+    <p class="intro" id="intro">Each row is one guess at the 5-letter word. You have 6 tries. Every answer fits the theme.</p>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="board" class="board" role="group" aria-label="Guess board" tabindex="-1"></div>
+    <div class="hintbar"><button id="btn-hint" class="hint-btn" type="button" aria-describedby="hint-note">Hint (3)</button><span id="hint-note" class="sr-note"></span></div>
+    <div id="keyboard" class="keyboard" role="group" aria-label="Keyboard"></div>
+    <noscript><p class="noscript">Quintheme needs JavaScript to run. It is a static page: there is no server, no tracking and no ads.</p></noscript>
+  </main>
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About Quintheme</h2>
+    <p>Quintheme is a free daily word puzzle. Everyone gets the same 5-letter word each day (the day changes at midnight New York time), and you get six guesses. After each guess the tiles show which letters are in the right spot, which are in the word elsewhere, and which are not in it.</p>
+    <p>The twist: you are told the theme first. Themes include animals, food and drink, nature and weather, space and science, home, clothes, music and arts, sports, travel, the body, jobs, colors and gems, and tech and money. Use the theme to choose smarter guesses.</p>
+    <p>When you finish, copy the emoji result grid and share it. It shows your puzzle number and guess pattern without giving away the answer. Your stats and streak stay in your own browser; the site has no accounts, cookies or analytics.</p>
+  </section>
+  <footer class="foot">Free and open source (MIT). <a href="https://github.com/fecklesspleb/quintheme">Source</a> &middot; <a href="https://github.com/fecklesspleb/quintheme/blob/main/CREDITS.md">Credits</a></footer>
+</div>
+
+<dialog id="dlg-help" aria-labelledby="help-h">
+  <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+  <h2 id="help-h" tabindex="-1">How to play</h2>
+  <p>Each row is one guess at the hidden <span id="help-len">5</span>-letter word. You get <span id="help-max">6</span> guesses. The theme above the board is a hint: every answer fits it.</p>
+  <p><span class="only-desktop">Type a real word and press Enter.</span><span class="only-touch">Tap the letters to spell a real word, then tap Enter.</span> After each guess, the tiles show how close you were:</p>
+  <div class="examples">
+    <div class="ex-row" role="group" aria-label="Example guess">
+      <span class="tile" role="img" data-state="correct" aria-label="B, correct spot">B</span>
+      <span class="tile" role="img" data-state="present" aria-label="E, in the word, wrong spot">E</span>
+      <span class="tile" role="img" data-state="absent" aria-label="N, not in the word">N</span>
+    </div>
+    <div class="ex"><span class="tile" data-state="correct" aria-hidden="true">B</span> Green &#10003;: right letter, right spot</div>
+    <div class="ex"><span class="tile" data-state="present" aria-hidden="true">E</span> Yellow &#8596;: in the word, wrong spot</div>
+    <div class="ex"><span class="tile" data-state="absent" aria-hidden="true">N</span> Gray &#10007;: not in the word</div>
+  </div>
+  <p>Stuck? Press <strong>Hint</strong> to reveal one correct letter in its spot. You get 3 hints per puzzle.</p>
+  <p>A new puzzle arrives at midnight New York time.</p>
+  <button class="primary" type="button" data-close>Got it</button>
+</dialog>
+
+<dialog id="dlg-stats" aria-labelledby="stats-h">
+  <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+  <h2 id="stats-h">Statistics</h2>
+  <div class="stat-grid" id="stat-grid"></div>
+  <h3>Guess distribution</h3>
+  <div id="dist" class="dist"></div>
+  <div id="end-block" hidden>
+    <p class="end-msg" id="end-msg"></p>
+    <pre id="share-preview" class="share-preview" tabindex="0" aria-label="Your shareable result"></pre>
+    <button id="btn-share" class="primary" type="button">Copy results</button>
+    <p id="next-in" class="next-in"></p>
+  </div>
+  <p id="share-fallback-wrap" hidden>Copy blocked by your browser. Select this text and copy it:<br><textarea id="share-fallback" rows="7" readonly></textarea></p>
+</dialog>
+
+<dialog id="dlg-settings" aria-labelledby="set-h">
+  <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+  <h2 id="set-h">Settings</h2>
+  <label class="switch"><input type="checkbox" id="opt-cb"> <span>Color-blind mode<br><small>Blue and orange tiles (the &#10003; &#8596; &#10007; marks stay the same)</small></span></label>
+  <label class="switch"><input type="checkbox" id="opt-sound"> <span>Sound<br><small>Sound effects and music</small></span></label>
+  <label class="switch"><input type="checkbox" id="opt-music"> <span>Music<br><small>Needs Sound to be on</small></span></label>
+  <p class="small">Saved only on this device (localStorage). No cookies, no tracking.</p>
+  <p class="small">Sound effects: Kenney (kenney.nl), CC0. Music: &ldquo;Cozy Puzzle In-Game 2&rdquo; by MintoDog (OpenGameArt.org), CC0.</p>
+</dialog>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

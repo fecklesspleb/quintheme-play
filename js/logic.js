@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var WORD_LEN = 5, MAX_GUESSES = 6, MAX_HINTS = 3, TZ = 'America/New_York';
-  var SITE_URL = 'https://fecklesspleb.github.io/quintheme/'; // platform layer: the Pages URL on the web build, empty on the Playgama build
+  var SITE_URL = 'https://fecklesspleb.github.io/quintheme-play/'; // platform layer: the Pages URL on the web build, empty on the Playgama build
 
   /* Score a guess against the answer. Two passes so repeated letters are handled
      correctly: exact matches claim their letter first, then each remaining answer
